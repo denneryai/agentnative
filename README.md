@@ -1,6 +1,6 @@
-# Dennery AgentNative: public data for agents
+# Dennery AgentNative: a data exchange for agents
 
-Query official public data in small pieces over MCP or HTTP: SEC insider trades and 8-K events, 13D/13G filings, company financials, CFTC positions, US Treasury auctions, product recalls, sanctions lists, CPI, and live feeds (transit, parking, weather alerts, air quality).
+Query data in small pieces over MCP or HTTP: SEC insider trades and 8-K events, 13D/13G filings, company financials, CFTC positions, US Treasury auctions, product recalls, sanctions lists, CPI, and live feeds (transit, parking, weather alerts, air quality).
 
 - Service: https://agentnative.dennery.ai
 - Questions it answers, in six languages: https://agentnative.dennery.ai/ask
@@ -30,6 +30,6 @@ Official MCP Registry names start with `com.cazimedia.agentnative/`. See `server
 
 The data is informational. Sanctions lookups are not compliance determinations. Check the source for authoritative figures. Operated by Cazimedia LLC; contact info@cazimedia.com.
 
-## Data terms
+## Licence
 
-The datasets keep their publishers' terms, linked on each dataset page.
+The files in this repository are MIT licensed (see `LICENSE`). The datasets keep their publishers' terms, linked on each dataset page.

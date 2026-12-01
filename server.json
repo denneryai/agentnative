@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.cazimedia.agentnative/data-exchange",
-  "title": "AgentNative by Dennery: live and archived public data",
-  "description": "Query public data in small pieces: SEC filings, recalls, sanctions, CPI, live parking and transit.",
+  "title": "AgentNative by Dennery: live and archived data",
+  "description": "Query data in small pieces: SEC filings, recalls, sanctions, CPI, live parking and transit.",
   "version": "0.6.0",
   "websiteUrl": "https://dennery.ai/agentnative",
   "remotes": [
