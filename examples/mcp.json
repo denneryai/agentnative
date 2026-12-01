@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dennery-sec-filings": { "url": "https://agentnative.dennery.ai/mcp/sec-filings" },
+    "dennery-recalls": { "url": "https://agentnative.dennery.ai/mcp/recalls" },
+    "dennery-sanctions": { "url": "https://agentnative.dennery.ai/mcp/sanctions" },
+    "dennery-live": { "url": "https://agentnative.dennery.ai/mcp/live" }
+  }
+}
