@@ -30,6 +30,6 @@ Official MCP Registry names start with `com.cazimedia.agentnative/`. See `server
 
 The data is informational. Sanctions lookups are not compliance determinations. Check the source for authoritative figures. Operated by Cazimedia LLC; contact info@cazimedia.com.
 
-## Licence
+## Data terms
 
-The files in this repository are MIT licensed (see `LICENSE`). The datasets keep their publishers' terms, linked on each dataset page.
+The datasets keep their publishers' terms, linked on each dataset page.
