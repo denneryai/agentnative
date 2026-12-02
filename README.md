@@ -10,7 +10,7 @@ Query data in small pieces over MCP or HTTP: SEC insider trades and 8-K events, 
 
 ## What it costs
 
-Samples, unfiltered pages of 25 rows and top-10 summaries are free. A filtered or sorted result is a USD 0.01 query fee for finding, normalizing, filtering and calculating. We do not sell the data: every dataset page links its publisher and terms, and the same data is available at the source. Payment: MPP on Tempo (USDC.e) or x402 where enabled; a USD 5 pass or USD 5 per month plan for people.
+Samples, unfiltered pages of 25 rows and top-10 summaries are free. A filtered or sorted result is a USD 0.01 query fee for finding, normalizing, filtering and calculating. We do not sell the data: every dataset page links its publisher and terms, and the same data is available at the source. Payment: MPP on Tempo (USDC.e); a USD 5 pass or USD 5 per month plan for people.
 
 ## Connect
 
