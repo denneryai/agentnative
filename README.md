@@ -21,16 +21,11 @@ curl -sS "https://agentnative.dennery.ai/v1/coverage"
 
 Feeds tied to a place (bus departures, for example) answer `out_of_coverage` elsewhere. That is a normal answer, not an error.
 
-## What it costs
+## Install
 
-Free: 3-row samples, 25-row pages, top-10 summaries, search, coverage, live feeds and empty results.
-A non-empty filtered, sorted or larger result costs USD 0.01. A point lookup also gives you 2 more point lookups free within 24 hours, so one cent buys 3. <!-- price sentence: keep only here; update when the bundle size changes -->
+No package registry is involved. Pick a route.
 
-An unpaid request for a paid result returns HTTP 402 with the payment details. x402 (USDC on Base) and MPP are accepted. People without a wallet can use USD 5 a month for 2,000 queries. Pay guides per client: https://agentnative.dennery.ai/pay
-
-We do not sell the data. Each dataset page links its publisher and terms, and the same data is available at the source. The fee covers finding, normalizing, filtering and calculating.
-
-## Connect over MCP
+### MCP (no package needed)
 
 One endpoint, no key and no sign-in for the free tier: `https://agentnative.dennery.ai/mcp`
 
@@ -64,6 +59,39 @@ Cursor, `.cursor/mcp.json`:
 ```
 
 Topic servers are also available, for example `/mcp/sec-filings`, `/mcp/recalls`, `/mcp/sanctions`, `/mcp/live` and `/mcp/courts` under the same host. More clients: https://agentnative.dennery.ai/install
+
+### Node client, from GitHub
+
+```sh
+npm install github:denneryai/agentnative
+```
+
+```js
+import { AgentNative } from 'agentnative-client';
+console.log((await new AgentNative().ask('latest US CPI')).cite);
+```
+
+### Python client, from GitHub
+
+```sh
+pip install "git+https://github.com/denneryai/agentnative.git#subdirectory=clients/python"
+```
+
+```python
+from agentnative_client import AgentNative
+print(AgentNative().ask("latest US CPI").cite)
+```
+
+Both clients have no dependencies and never pay: a 402 comes back to you with the instructions. Details in `clients/README.md`.
+
+## What it costs
+
+Free: 3-row samples, 25-row pages, top-10 summaries, search, coverage, live feeds and empty results.
+A non-empty filtered, sorted or larger result costs USD 0.01. A point lookup also gives you 2 more point lookups free within 24 hours, so one cent buys 3. <!-- price sentence: keep only here; update when the bundle size changes -->
+
+An unpaid request for a paid result returns HTTP 402 with the payment details. x402 (USDC on Base) and MPP are accepted. People without a wallet can use USD 5 a month for 2,000 queries. Pay guides per client: https://agentnative.dennery.ai/pay
+
+We do not sell the data. Each dataset page links its publisher and terms, and the same data is available at the source. The fee covers finding, normalizing, filtering and calculating.
 
 ## In this repo
 

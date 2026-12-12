@@ -34,7 +34,7 @@ the source, and `payment.purchase_url` plus `payment.body`. Do not retry in a lo
 2. If you have your own wallet for an agent payment protocol, POST `payment.body` to `payment.purchase_url` and follow that protocol's challenge.
 3. If you cannot pay, tell the user what the 402 said (price, what it would return) and ask them to approve it. Never invent a payment or a result.
 
-The clients `agentnative-client` (npm, PyPI, same surface) wrap this: a 402 comes back as `result.payment` with plain instructions.
+The clients in `clients/` (Node and Python, same surface; install from GitHub, see the repo README) wrap this: a 402 comes back as `result.payment` with plain instructions.
 
 ## How to cite
 

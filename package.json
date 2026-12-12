@@ -1,0 +1,13 @@
+{
+  "name": "agentnative-client",
+  "version": "0.1.0",
+  "description": "Zero-dependency client for AgentNative by dennery.ai: sourced, dated data for agents, with clear 402 payment instructions.",
+  "type": "module",
+  "main": "clients/node/agentnative.mjs",
+  "exports": "./clients/node/agentnative.mjs",
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "homepage": "https://agentnative.dennery.ai/start",
+  "repository": { "type": "git", "url": "git+https://github.com/denneryai/agentnative.git" },
+  "private": false
+}
