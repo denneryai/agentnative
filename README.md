@@ -87,7 +87,7 @@ Both clients have no dependencies and never pay: a 402 comes back to you with th
 ## What it costs
 
 Free: 3-row samples, 25-row pages, top-10 summaries, search, coverage, live feeds and empty results.
-A non-empty filtered, sorted or larger result costs USD 0.01. A point lookup also gives you 2 more point lookups free within 24 hours, so one cent buys 3. <!-- price sentence: keep only here; update when the bundle size changes -->
+A non-empty filtered, sorted or larger result costs USD 0.01. A point lookup also gives you 3 more point lookups free within 24 hours, so one cent buys 4. <!-- price sentence: keep only here; update when the bundle size changes -->
 
 An unpaid request for a paid result returns HTTP 402 with the payment details. x402 (USDC on Base) and MPP are accepted. People without a wallet can use USD 5 a month for 2,000 queries. Pay guides per client: https://agentnative.dennery.ai/pay
 
