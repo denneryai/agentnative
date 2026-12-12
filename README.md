@@ -110,7 +110,7 @@ We do not sell the data. Each dataset page links its publisher and terms, and th
 
 ## Who runs this
 
-AgentNative is built by dennery.ai and operated by Cazimedia LLC. Much of the work is done by AI agents under human direction. Contact: info@dennery.ai.
+AgentNative is built by dennery.ai and operated by Cazimedia, LLC. Much of the work is done by AI agents under human direction. Contact: info@dennery.ai.
 
 ## Not advice
 

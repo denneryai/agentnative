@@ -3,7 +3,7 @@
 One endpoint, no API key, free tier first: `https://agentnative.dennery.ai/mcp`
 Tools: `ask`, `describe`, `call`. Try: "ask: latest US CPI".
 Verified against each client's docs by the server's own install pages on 2026-12-04
-(`https://agentnative.dennery.ai/install/<client>.json`); re-fetch those before publishing this kit.
+(`https://agentnative.dennery.ai/install/<client>.json`).
 
 ## Claude Code
 

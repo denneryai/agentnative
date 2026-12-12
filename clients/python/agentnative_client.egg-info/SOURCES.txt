@@ -1,8 +1,0 @@
-pyproject.toml
-agentnative_client/__init__.py
-agentnative_client.egg-info/PKG-INFO
-agentnative_client.egg-info/SOURCES.txt
-agentnative_client.egg-info/dependency_links.txt
-agentnative_client.egg-info/top_level.txt
-tests/test_live.py
-tests/test_unit.py
