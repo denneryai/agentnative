@@ -1,0 +1,91 @@
+{
+ "status": 200,
+ "headers": {},
+ "body": {
+  "topic": "us-inflation",
+  "title": "US inflation: CPI and PPI",
+  "covers": "US consumer prices (CPI-U: all items, core, food, energy) and producer prices (PPI final demand), with 12-month and 1-month changes.",
+  "complete": true,
+  "figure_count": 6,
+  "unavailable_count": 0,
+  "figures": [
+   {
+    "id": "cpi-all-items-12m",
+    "label": "US CPI-U, all items, 12-month change",
+    "status": "ok",
+    "statement": "All items in US city average, all urban consumers (CPI-U, CUUR0000SA0), not seasonally adjusted (NSA), 12-month change to 2026-11, as_of 2026-11-01. US CPI-U (all items) rose 3.7% over the 12 months to 2026-11 (U.S. Bureau of Labor Statistics; AgentNative last checked the source on 2026-12-11).",
+    "series": {
+     "name": "All items in US city average, all urban consumers (CPI-U, CUUR0000SA0)",
+     "seasonal_adjustment": "NSA",
+     "period": "12-month change to 2026-11"
+    },
+    "value": 3.677,
+    "unit": "percent",
+    "as_of": "2026-11-01",
+    "checked_at": "2026-12-11T09:40:39.642Z",
+    "source": {
+     "name": "U.S. Bureau of Labor Statistics",
+     "url": "https://download.bls.gov/pub/time.series/cu/cu.data.2.Summaries",
+     "dataset_id": "core-us-cpi"
+    },
+    "record": {
+     "series_id": "CUUR0000SA0",
+     "item_code": "SA0",
+     "index_value": 336.04,
+     "seasonal_adjustment": "NSA"
+    }
+   },
+   {
+    "id": "cpi-food-12m",
+    "label": "US CPI-U, food and beverages, 12-month change",
+    "status": "ok",
+    "statement": "Food and beverages in US city average, all urban consumers (CPI-U, CUUR0000SAF), not seasonally adjusted (NSA), 12-month change to 2026-11, as_of 2026-11-01. US CPI-U (food and beverages) rose 3.2% over the 12 months to 2026-11 (U.S. Bureau of Labor Statistics; AgentNative last checked the source on 2026-12-11).",
+    "series": {
+     "name": "Food and beverages in US city average, all urban consumers (CPI-U, CUUR0000SAF)",
+     "seasonal_adjustment": "NSA",
+     "period": "12-month change to 2026-11"
+    },
+    "value": 3.243,
+    "unit": "percent",
+    "as_of": "2026-11-01",
+    "checked_at": "2026-12-11T09:40:39.642Z",
+    "source": {
+     "name": "U.S. Bureau of Labor Statistics",
+     "url": "https://download.bls.gov/pub/time.series/cu/cu.data.2.Summaries",
+     "dataset_id": "core-us-cpi"
+    },
+    "record": {
+     "series_id": "CUUR0000SAF",
+     "item_code": "SAF",
+     "index_value": 349.845,
+     "seasonal_adjustment": "NSA"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "name": "U.S. Bureau of Labor Statistics",
+    "url": "https://download.bls.gov/pub/time.series/cu/cu.data.2.Summaries"
+   },
+   {
+    "name": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/ppi/"
+   }
+  ],
+  "notes": [],
+  "attribution": [],
+  "how_to_read": "as_of is the record date the source gives for the figure. checked_at is when AgentNative last read the source, not the figure's date. Each statement is written from the figure's data by a template. A figure marked unavailable could not be read; the other figures still return.",
+  "built_at": "2026-12-11T20:25:30Z",
+  "served": {
+   "outcome": "hit",
+   "answered_at": "2026-12-11T20:25:30Z",
+   "stale": false
+  },
+  "links": {
+   "self": "https://agentnative.dennery.ai/v1/current/us-inflation",
+   "page": "https://agentnative.dennery.ai/current/us-inflation",
+   "markdown": "https://agentnative.dennery.ai/current/us-inflation.md",
+   "all_topics": "https://agentnative.dennery.ai/v1/current"
+  }
+ }
+}

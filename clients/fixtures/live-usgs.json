@@ -1,0 +1,107 @@
+{
+ "status": 200,
+ "headers": {},
+ "body": {
+  "feed": "usgs-earthquakes",
+  "observed_at": "2026-12-11T20:29:21Z",
+  "fetched_at": "2026-12-11T20:29:34Z",
+  "data_age_seconds": 49,
+  "stale": false,
+  "source": {
+   "name": "USGS Earthquake Hazards Program, real-time GeoJSON summary feeds",
+   "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+   "terms_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "notice": "USGS-authored information is in the public domain; credit USGS as the source. This is a relay of that data, not a USGS product, and is not endorsed by USGS."
+  },
+  "coverage": {
+   "in_coverage": true,
+   "area": "Global; USGS completeness is higher in the US than elsewhere"
+  },
+  "result": {
+   "status": "ok",
+   "summary": "50 earthquakes of magnitude 2.5 or more in the past day; strongest 5.2.",
+   "query": {
+    "period": "day",
+    "min_magnitude": 2.5,
+    "sort": "time"
+   },
+   "total_matching": 50,
+   "events": [
+    {
+     "magnitude": 2.9,
+     "place": "15 km S of Susitna North, Alaska",
+     "time": "2026-12-11T20:09:33Z",
+     "lat": 62.024,
+     "lng": -149.838,
+     "depth_km": 48.4,
+     "distance_km": null,
+     "tsunami_flag": false,
+     "pager_alert": null,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ymxwgi"
+    },
+    {
+     "magnitude": 3.4,
+     "place": "4 km W of Minto, Alaska",
+     "time": "2026-12-11T20:08:07Z",
+     "lat": 65.157,
+     "lng": -149.439,
+     "depth_km": 5,
+     "distance_km": null,
+     "tsunami_flag": false,
+     "pager_alert": null,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ymxval"
+    }
+   ],
+   "truncated": false
+  },
+  "limitations": [
+   "Magnitudes and locations are automatic and may be revised by USGS.",
+   "Small events outside the US are often missing from this feed."
+  ],
+  "related": {
+   "next": [
+    {
+     "question": "What is the latest water level at the Boston tide station?",
+     "kind": "live_feed",
+     "why": "same topic",
+     "tool": "get_live_data",
+     "arguments": {
+      "feed": "noaa-water-level",
+      "station": 8594900
+     },
+     "url": "/v1/live/noaa-water-level?station=8594900"
+    },
+    {
+     "question": "Which state codes does the EPA Air Quality System use?",
+     "kind": "connector",
+     "why": "same topic",
+     "tool": "call_connector_operation",
+     "arguments": {
+      "connector": "epa_aqs",
+      "operation": "epa_aqs_states",
+      "params": {}
+     },
+     "url": "/v1/connectors/epa_aqs/epa_aqs_states"
+    },
+    {
+     "question": "What is the current river level at the gauge nearest to me?",
+     "kind": "live_feed",
+     "why": "same topic",
+     "tool": "get_live_data",
+     "arguments": {
+      "feed": "river-levels",
+      "lat": 38.9,
+      "lng": -77.1
+     },
+     "url": "/v1/live/river-levels?lat=38.9&lng=-77.1"
+    }
+   ],
+   "request": {
+    "mcp_tool": "request_capability",
+    "method": "POST",
+    "url": "/v1/capabilities/request",
+    "note": "Missing something? Describe the data or capability you need. Free, no signup."
+   }
+  }
+ }
+}

@@ -31,4 +31,4 @@ Each page `https://agentnative.dennery.ai/data/{id}` states columns, units, the 
 4. A filtered or sorted result is a USD 0.01 query fee. The unpaid call returns HTTP 402 with the matching row count, the price and the exact purchase call. Over HTTP, a GET that needs payment carries `Link: <https://agentnative.dennery.ai/v1/purchases/charge>; rel="payment"`; POST the same body there to receive the Payment challenge.
 5. Report the `source_url` and `as_of` with every figure. The SEC quarterly insider and Form D data lag the free per-filing EDGAR pages; `as_of` says how old the data is.
 
-Informational data about public filings and markets, not investment advice. A skill download is not spending authorization: do not call `request_paid_access` or pay without the owner's approval.
+Informational data about public filings and markets, not investment advice. Payment is by x402 (USDC on Base) or MPP, or a USD 5 plan for people without a wallet. A skill download is not spending authorization: do not call `request_paid_access` or pay without the owner's approval.

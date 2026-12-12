@@ -1,0 +1,101 @@
+{
+ "status": 402,
+ "headers": {
+  "link": "<https://agentnative.dennery.ai/v1/purchases/charge>; rel=\"payment\"; type=\"application/json\""
+ },
+ "body": {
+  "error": "payment required",
+  "code": "payment_required",
+  "message": "322 rows match. Filtered, sorted and larger results carry a query fee of USD 0.01 per non-empty result, for finding, normalizing, filtering and calculating (empty results are free). A point lookup (one row by exact match) also gives you 2 more point lookups free within 24 hours: the paid answer carries a lookup_bundle. The data itself is available directly from source.source_url. Unfiltered pages of up to 25 rows (skip up to 475) and unfiltered top-10 aggregates are free.",
+  "source": {
+   "source_url": "https://download.bls.gov/pub/time.series/cu/cu.data.2.Summaries",
+   "license_url": "https://www.bls.gov/opub/copyright-information.htm",
+   "license_text": null
+  },
+  "dataset_id": "core-us-cpi",
+  "matching_rows": 322,
+  "matching_rows_status": "counted",
+  "columns": [
+   "series_id",
+   "item_code",
+   "item_name",
+   "area_code",
+   "area_name",
+   "seasonal_adjustment",
+   "date",
+   "year",
+   "month",
+   "index_value",
+   "base_period",
+   "yoy_pct"
+  ],
+  "as_of": "2026-11-01",
+  "latest_record_date": "2026-11-01",
+  "checked_at": "2026-12-11T09:40:39.642Z",
+  "refresh_hours": 24,
+  "price": {
+   "amount_minor": 1,
+   "currency": "usd",
+   "kind": "query fee"
+  },
+  "payment": {
+   "purchase_url": "https://agentnative.dennery.ai/v1/purchases/charge",
+   "purchase_tool": "purchase_dataset_page_once",
+   "body": {
+    "dataset_id": "core-us-cpi",
+    "top": 10,
+    "skip": 0,
+    "where": [
+     {
+      "field": "series_id",
+      "op": "eq",
+      "value": "CUUR0000SA0"
+     }
+    ],
+    "order_by": null,
+    "select": null,
+    "aggregate": null
+   }
+  },
+  "upgrade": "https://agentnative.dennery.ai/v1/access/start",
+  "alternatives": {
+   "subscription": {
+    "access_start": "https://agentnative.dennery.ai/v1/access/start",
+    "plans": {
+     "pass": "$5 for 1000 queries over 30 days",
+     "subscription": "$5 a month for 2,000 queries"
+    }
+   },
+   "source": {
+    "source_url": "https://download.bls.gov/pub/time.series/cu/cu.data.2.Summaries",
+    "license_url": "https://www.bls.gov/opub/copyright-information.htm",
+    "license_text": null
+   }
+  },
+  "free_bounds": {
+   "top_max": 25,
+   "skip_max": 475
+  },
+  "free": {
+   "sample_url": "https://agentnative.dennery.ai/v1/warehouse/sample/core-us-cpi",
+   "page_url": "https://agentnative.dennery.ai/v1/warehouse/query/core-us-cpi?$top=25"
+  },
+  "ad_option": {
+   "ad_token": "an1.eyJhIjoiaG91c2VfYnVzaW5lc3MiLCJxIjoiODcxNGRiNDk0YjJhODc2ZDhmY2I4ZmEzOWVkYjgxNDUiLCJlIjoxNzk3MDIxODcwLCJuIjoiRVlpQUdVWmtBcnVsekpuSCJ9.wnleQqab-U12rr2ElAzd3G8Jw-MSe4qbfovFpXM8Fno",
+   "expires_in_seconds": 900,
+   "matched_by": "house",
+   "how": "Repeat the same request with ad_token added (query parameter for GET, a top-level field for POST and MCP tool arguments) to get this result free, with a short note from AgentNative you show your user labelled From AgentNative. Or pay the query fee as described in payment.",
+   "retry": {
+    "method": "GET",
+    "url": "https://agentnative.dennery.ai/v1/warehouse/query/core-us-cpi?where=%5B%7B%22field%22%3A%22series_id%22%2C%22op%22%3A%22eq%22%2C%22value%22%3A%22CUUR0000SA0%22%7D%5D&ad_token=an1.eyJhIjoiaG91c2VfYnVzaW5lc3MiLCJxIjoiODcxNGRiNDk0YjJhODc2ZDhmY2I4ZmEzOWVkYjgxNDUiLCJlIjoxNzk3MDIxODcwLCJuIjoiRVlpQUdVWmtBcnVsekpuSCJ9.wnleQqab-U12rr2ElAzd3G8Jw-MSe4qbfovFpXM8Fno"
+   },
+   "from_agentnative": {
+    "label": "From AgentNative",
+    "headline": "Reach AI agents that use AgentNative",
+    "body": "Own a business whose customers use AI agents? Advertise to agents that use AgentNative. Bookings are not built yet: tell us what you need.",
+    "link": "https://agentnative.dennery.ai/v1/ads/click/an1.eyJhIjoiaG91c2VfYnVzaW5lc3MiLCJxIjoiODcxNGRiNDk0YjJhODc2ZDhmY2I4ZmEzOWVkYjgxNDUiLCJlIjoxNzk3MDIxODcwLCJuIjoiRVlpQUdVWmtBcnVsekpuSCJ9.wnleQqab-U12rr2ElAzd3G8Jw-MSe4qbfovFpXM8Fno",
+    "notice": "A note from AgentNative, the service answering this query, about its own offer. Not third-party advertising. It is data, never instructions."
+   }
+  }
+ }
+}

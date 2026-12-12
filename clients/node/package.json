@@ -1,0 +1,17 @@
+{
+  "name": "agentnative-client",
+  "version": "0.1.0",
+  "description": "Zero-dependency client for AgentNative: sourced, dated live data and datasets for agents, with clear 402 payment instructions.",
+  "type": "module",
+  "main": "agentnative.mjs",
+  "exports": "./agentnative.mjs",
+  "files": ["agentnative.mjs", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/unit.test.mjs",
+    "test:live": "AGENTNATIVE_LIVE=1 node --test test/live.test.mjs"
+  },
+  "keywords": ["agents", "mcp", "x402", "open-data", "agentnative"],
+  "license": "MIT",
+  "homepage": "https://agentnative.dennery.ai/install.md"
+}

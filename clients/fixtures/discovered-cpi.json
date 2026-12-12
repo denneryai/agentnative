@@ -1,0 +1,135 @@
+{
+ "status": 200,
+ "headers": {},
+ "body": {
+  "datasets": [
+   {
+    "default_order": {
+     "field": "date",
+     "dir": "desc",
+     "applies_to": "unsorted free pages and samples",
+     "note": "Rows come newest first by date. Pass order_by to choose another order (a sorted query is a query fee)."
+    },
+    "latest": {
+     "field": "date",
+     "value": "2026-11-01"
+    },
+    "id": "core-us-cpi",
+    "queryable": true,
+    "warehouse_dataset_id": "core-us-cpi",
+    "name": "US Consumer Price Index (CPI-U), US city average, monthly since 2000",
+    "description": "Monthly Consumer Price Index for All Urban Consumers (CPI-U), US city average, for the headline item groups, seasonally adjusted and not adjusted, from January 2000, with year-over-year percent change computed from the same series. Source:...",
+    "keywords": [
+     "cpi",
+     "inflation",
+     "consumer price index",
+     "prices",
+     "cost of living",
+     "bls",
+     "economy"
+    ],
+    "row_count": 8372,
+    "as_of": "2026-11-01",
+    "latest_record_date": "2026-11-01",
+    "checked_at": "2026-12-11T09:40:39.642Z",
+    "refresh_hours": 24,
+    "columns": [
+     "series_id",
+     "item_code",
+     "item_name",
+     "area_code",
+     "area_name",
+     "seasonal_adjustment",
+     "date",
+     "year",
+     "month",
+     "index_value",
+     "base_period",
+     "yoy_pct"
+    ],
+    "source_url": "https://download.bls.gov/pub/time.series/cu/cu.data.2.Summaries",
+    "license_url": "https://www.bls.gov/opub/copyright-information.htm",
+    "price": {
+     "amount_minor": 1,
+     "currency": "usd",
+     "kind": "query fee",
+     "per": "non-empty filtered, sorted or large result"
+    },
+    "purchasable": true,
+    "sample_url": "https://agentnative.dennery.ai/v1/warehouse/sample/core-us-cpi",
+    "query_url": "https://agentnative.dennery.ai/v1/warehouse/query/core-us-cpi",
+    "mcp_call": {
+     "tool": "sample_imported_dataset",
+     "arguments": {
+      "dataset_id": "core-us-cpi"
+     }
+    },
+    "match": "all"
+   },
+   {
+    "default_order": {
+     "field": "period_start",
+     "dir": "desc",
+     "applies_to": "unsorted free pages and samples",
+     "note": "Rows come newest first by period_start. Pass order_by to choose another order (a sorted query is a query fee)."
+    },
+    "latest": {
+     "field": "period_start",
+     "value": "2026-10-01"
+    },
+    "id": "core-eurostat-headline-indicators",
+    "queryable": true,
+    "warehouse_dataset_id": "core-eurostat-headline-indicators",
+    "name": "Eurostat headline indicators by country: inflation, unemployment and GDP growth, since 2020",
+    "description": "Three headline Eurostat series for EU member states, euro area aggregates and some neighbours, from 2020: HICP all-items annual inflation rate (monthly), unemployment rate seasonally adjusted for all ages and sexes (monthly), and real GDP ...",
+    "keywords": [
+     "eurostat",
+     "eu inflation",
+     "hicp",
+     "euro area unemployment",
+     "eu gdp growth",
+     "europe economy",
+     "country statistics"
+    ],
+    "row_count": 7250,
+    "as_of": "2026-10-01",
+    "latest_record_date": "2026-10-01",
+    "checked_at": "2026-12-11T11:05:40.384Z",
+    "refresh_hours": 24,
+    "columns": [
+     "indicator",
+     "geo",
+     "geo_name",
+     "frequency",
+     "period",
+     "period_start",
+     "value",
+     "unit",
+     "flag"
+    ],
+    "source_url": "https://ec.europa.eu/eurostat/web/main/data/database",
+    "license_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+    "price": {
+     "amount_minor": 1,
+     "currency": "usd",
+     "kind": "query fee",
+     "per": "non-empty filtered, sorted or large result"
+    },
+    "purchasable": true,
+    "sample_url": "https://agentnative.dennery.ai/v1/warehouse/sample/core-eurostat-headline-indicators",
+    "query_url": "https://agentnative.dennery.ai/v1/warehouse/query/core-eurostat-headline-indicators",
+    "mcp_call": {
+     "tool": "sample_imported_dataset",
+     "arguments": {
+      "dataset_id": "core-eurostat-headline-indicators"
+     }
+    },
+    "match": "all"
+   }
+  ],
+  "queryable_matches": 26,
+  "routed_matches": 0,
+  "routed_verified": 0,
+  "candidate_search": "skipped"
+ }
+}
