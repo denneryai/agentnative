@@ -1,0 +1,96 @@
+{
+ "recorded": "2026-12-13",
+ "request": "POST /v1/purchases/charge, no payment",
+ "status": 402,
+ "headers": {
+  "payment-required": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hZ2VudG5hdGl2ZS5kZW5uZXJ5LmFpL3YxL3B1cmNoYXNlcy9jaGFyZ2UiLCJkZXNjcmlwdGlvbiI6IlVTRCAwLjAxIHF1ZXJ5IGZlZSBmb3Igb25lIHF1ZXJ5IHJlc3VsdCBmcm9tIGEgZGF0YXNldCBvbiB0aGUgQWdlbnROYXRpdmUgZGF0YSBleGNoYW5nZS4iLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24iLCJzZXJ2aWNlTmFtZSI6IkFnZW50TmF0aXZlIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzIiwiYW1vdW50IjoiMTAwMDAiLCJhc3NldCI6IjB4ODMzNTg5ZkNENmVEYjZFMDhmNGM3QzMyRDRmNzFiNTRiZEEwMjkxMyIsInBheVRvIjoiMHg2MDBiZmE5ZjgyYzZkYzA3MmE4NDFhYTM3MjExMGZlOWQzYTI2ZmYzIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIiLCJhZ2VudG5hdGl2ZU9wZXJhdGlvbiI6ImJlYzVhZGFkMDZlNWYzYjc0OTY1NTE3MmU4OWY2ODE4NDYyYTFhNGE3NTc1Y2FiMTc4MDkwNWI1ZWIwNTUyMzIiLCJhZ2VudG5hdGl2ZUNsYWltIjoiNzdmZDcyNmE2NThlMWM1Nzc5N2UxODg1NWQ4NmQxYWZjMmYxODczZDlkN2RlYzkwYmQ2ZmJmNTRkNTk1MTNlNCJ9fV0sImV4dGVuc2lvbnMiOnsicmVmdXNhbCI6eyJpbmZvIjp7InVybCI6Imh0dHBzOi8vYWdlbnRuYXRpdmUuZGVubmVyeS5haS8ud2VsbC1rbm93bi94NDAyLXJlZnVzYWwiLCJ2ZXJzaW9uIjoiMC40LWRyYWZ0In0sInNjaGVtYSI6eyJ0eXBlIjoib2JqZWN0IiwicmVxdWlyZWQiOlsieDQwMlZlcnNpb24iLCJyZXNvdXJjZSIsIm9mZmVyIiwicmVhc29uIiwiY2hlY2tlZEF0Il0sImRlc2NyaXB0aW9uIjoiRnVsbCBzY2hlbWEgYW5kIHJlYXNvbiBjb2RlczogR0VUIGluZm8udXJsIn19fX0="
+ },
+ "body": {
+  "status": "payment_required",
+  "operation_id": "bec5adad06e5f3b749655172e89f6818462a1a4a7575cab1780905b5eb055232",
+  "price": {
+   "amount_minor": 1,
+   "currency": "usd"
+  },
+  "unit": "one nonempty warehouse page",
+  "snapshot_group_id": "snap_2aa33f50fb252b7d5ba73f18",
+  "charge": "query_fee",
+  "charge_description": "USD 0.01 query fee for finding, normalizing, filtering and answering in one small response. The data is not sold and is also available directly from the source.",
+  "source_url": "https://download.bls.gov/pub/time.series/cu/cu.data.2.Summaries",
+  "rows_in_result": 1,
+  "columns": [
+   "series_id",
+   "item_code",
+   "item_name",
+   "area_code",
+   "area_name",
+   "seasonal_adjustment",
+   "date",
+   "year",
+   "month",
+   "index_value",
+   "base_period",
+   "yoy_pct"
+  ],
+  "matching_rows": 1,
+  "as_of": "2026-11-01",
+  "latest_record_date": "2026-11-01",
+  "checked_at": "2026-12-13T00:30:45.599Z",
+  "refresh_hours": 24,
+  "freshness_note": "latest_record_date is the newest record in the data, the source's own date. checked_at is when AgentNative last checked the source, not the data's date. refresh_hours is how often it is checked again.",
+  "query": {
+   "where": [
+    {
+     "field": "series_id",
+     "op": "eq",
+     "value": "CUUR0000SA0"
+    },
+    {
+     "field": "date",
+     "op": "eq",
+     "value": "2026-11-01"
+    }
+   ]
+  },
+  "network": {
+   "name": "Tempo Mainnet",
+   "chain_id": 4217,
+   "token": {
+    "address": "0x20c000000000000000000000b9537d11c60e8b50",
+    "symbol": "USDC.e"
+   }
+  },
+  "expires_at": "2026-12-13T03:40:50.000Z",
+  "retention": {
+   "days": 30,
+   "expires_at": "2027-01-12T03:25:50.000Z",
+   "scope": "the paid result stays retrievable by the paying wallet until then"
+  },
+  "next_steps": [
+   "Pay with any MPP-compatible Tempo wallet client: answer the WWW-Authenticate challenge with one signed 0.01 USD transfer and repeat this exact request with the Authorization header.",
+   "The same response then carries the rows and a Payment-Receipt header.",
+   "If the response is lost, POST the operation_id to recovery_url and prove ownership of the paying wallet; no second payment is taken."
+  ],
+  "recovery_url": "/v1/purchases/charge/recover",
+  "recovery": {
+   "operation_id": "bec5adad06e5f3b749655172e89f6818462a1a4a7575cab1780905b5eb055232",
+   "endpoint": "https://agentnative.dennery.ai/v1/purchases/charge/recover",
+   "method": "POST",
+   "body": {
+    "operation_id": "bec5adad06e5f3b749655172e89f6818462a1a4a7575cab1780905b5eb055232"
+   },
+   "cost_usd": 0,
+   "proof": "zero-value wallet signature: the first reply is HTTP 402 with a zero-amount challenge; sign it with the wallet that paid (no transfer happens) and repeat the request",
+   "same_client": "The payment client that paid also answers the proof; no new wallet, key or funds are needed.",
+   "returns": "HTTP 200 with the same result bytes as the original payment, as often as needed until retention ends. While the payment is still confirming it answers 202.",
+   "mcp": {
+    "tool": "recover_dataset_page",
+    "arguments": {
+     "operation_id": "bec5adad06e5f3b749655172e89f6818462a1a4a7575cab1780905b5eb055232"
+    },
+    "if_your_mcp_client_cannot_pay": "Send the same body to the endpoint above with a payment client, or retry the same signed payment: repeating the same request never charges twice."
+   }
+  },
+  "if_payment_rejected": "A rejected payment answers HTTP 400 with a stable code, a plain next step and money_moved (false only when the signed bytes are confirmed absent from the chain; unknown or possible otherwise). Never pay again on unknown or possible: recover."
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "agentnative-quickstart-example",
+  "private": true,
+  "type": "module",
+  "description": "Only needed for the paid step. The free steps and the 402 quote use no dependencies.",
+  "dependencies": { "@x402/core": "^2.34.0", "@x402/evm": "^2.34.0", "viem": "^2.0.0" }
+}

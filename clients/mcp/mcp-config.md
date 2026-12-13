@@ -54,3 +54,15 @@ Or `claude_desktop_config.json` (needs Node for `npx`):
 
 One-click link:
 `cursor://anysphere.cursor-deeplink/mcp/install?name=agentnative&config=eyJ1cmwiOiJodHRwczovL2FnZW50bmF0aXZlLmRlbm5lcnkuYWkvbWNwIn0%3D`
+
+## VS Code
+
+`.vscode/mcp.json` in the workspace (docs: https://code.visualstudio.com/docs/agents/reference/mcp-configuration, fetched 2026-12-13):
+
+```json
+{
+  "servers": {
+    "agentnative": { "type": "http", "url": "https://agentnative.dennery.ai/mcp" }
+  }
+}
+```
