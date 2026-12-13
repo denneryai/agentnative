@@ -63,7 +63,7 @@ pip install "x402[evm,requests]"
 EVM_PRIVATE_KEY=0x... AGENTNATIVE_PAY=1 python3 examples/python/quickstart.py
 ```
 
-Leave out `AGENTNATIVE_PAY` to run the free steps and read the live quote without paying. The `AgentNative` clients in `clients/` never pay: a 402 comes back to you with the instructions, in `payment` (Node) or `payment` (Python).
+Leave out `AGENTNATIVE_PAY` to run the free steps and read the live quote without paying. The `AgentNative` clients in `clients/` never pay: a 402 comes back to you with the instructions, in its `payment` field.
 
 What is tested: both scripts run offline against a stub that replays recorded responses (`clients/fixtures/charge-402.json`), including the signing step with a throwaway key. No payment has been made by these scripts against the live service, so the paid reply shape above comes from the service's own 402 text, not a recording. Run the tests with `node --test examples/test/quickstart.test.mjs`. No wallet? USD 5 a month buys 2,000 queries: https://agentnative.dennery.ai/pay
 
