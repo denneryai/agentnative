@@ -54,6 +54,18 @@ test('node: signs and retries against the stub when deps are installed', { skip:
   assert.equal(seen.signatures[0].accepted.payTo.toLowerCase(), '0x600bfa9f82c6dc072a841aa372110fe9d3a26ff3');
 });
 
+const pyx = process.env.PYTHON_X402; // path to a python with x402[evm] installed
+test('python: signs only the checked offer and retries against the stub', { skip: !pyx }, async () => {
+  const throwaway = '0x' + '11'.repeat(32);
+  const before = seen.signatures.length;
+  const { stdout } = await run(pyx, ['-I', here('../python/quickstart.py')], { env: { ...env, AGENTNATIVE_PAY: '1', EVM_PRIVATE_KEY: throwaway } });
+  assert.match(stdout, /paid call: 200/);
+  assert.equal(seen.signatures.length, before + 1);
+  const accepted = seen.signatures.at(-1).accepted;
+  assert.equal(accepted.payTo.toLowerCase(), '0x600bfa9f82c6dc072a841aa372110fe9d3a26ff3');
+  assert.equal(accepted.amount, '10000');
+});
+
 test('script source never contains a key literal', () => {
   for (const f of ['../node/quickstart.mjs', '../python/quickstart.py']) {
     assert.doesNotMatch(readFileSync(here(f), 'utf8'), /0x[0-9a-fA-F]{64}/);

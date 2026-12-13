@@ -14,6 +14,7 @@ BASE = os.environ.get("AGENTNATIVE_BASE", "https://agentnative.dennery.ai")
 PAY_TO = "0x600bfa9f82c6dc072a841aa372110fe9d3a26ff3"
 USDC_BASE = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
 NETWORK = "eip155:8453"
+AMOUNT = "10000"  # USD 0.01 in USDC atomic units; nothing larger is ever signed
 
 
 def get(path):
@@ -43,7 +44,7 @@ except urllib.error.HTTPError as e:
         raise
     header = e.headers["payment-required"]
 offer = json.loads(base64.b64decode(header))
-accepts = [a for a in offer["accepts"] if a["network"] == NETWORK
+accepts = [a for a in offer["accepts"] if a["network"] == NETWORK and a["amount"] == AMOUNT
            and a["payTo"].lower() == PAY_TO and a["asset"].lower() == USDC_BASE]
 if not accepts:
     sys.exit("offer does not match the published address, refusing to sign")
@@ -56,16 +57,22 @@ key = os.environ.get("EVM_PRIVATE_KEY")
 if not key:
     sys.exit("set EVM_PRIVATE_KEY in the environment")
 
-# pip install "x402[evm,requests]"
+# pip install "x402[evm]"   (Python 3.10+)
+# Only the offer checked above is signed: its accepts list is cut down to the matching entry.
 from eth_account import Account
 from x402 import x402ClientSync
-from x402.http.clients.requests import wrapRequestsWithPayment
+from x402.http.utils import decode_payment_required_header, encode_payment_signature_header
 from x402.mechanisms.evm.exact.register import register_exact_evm_client
 from x402.mechanisms.evm.signers import EthAccountSigner
-import requests
 
 client = register_exact_evm_client(x402ClientSync(), EthAccountSigner(Account.from_key(key)), networks=[NETWORK])
-session = wrapRequestsWithPayment(requests.Session(), client)
-paid = session.post(BASE + "/v1/purchases/charge", json=request)
-print("paid call:", paid.status_code)
-print(json.dumps(paid.json(), indent=2))
+checked = decode_payment_required_header(header)
+checked.accepts = [a for a in checked.accepts if a.network == NETWORK and a.amount == AMOUNT
+                   and a.pay_to.lower() == PAY_TO and a.asset.lower() == USDC_BASE]
+payment = client.create_payment_payload(checked)
+paid = urllib.request.Request(BASE + "/v1/purchases/charge", data=json.dumps(request).encode(), method="POST",
+                              headers={"content-type": "application/json",
+                                       "PAYMENT-SIGNATURE": encode_payment_signature_header(payment)})
+with urllib.request.urlopen(paid) as r:
+    print("paid call:", r.status)
+    print(json.dumps(json.load(r), indent=2))

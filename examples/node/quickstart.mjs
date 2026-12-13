@@ -5,6 +5,7 @@ const BASE = process.env.AGENTNATIVE_BASE || 'https://agentnative.dennery.ai';
 const PAY_TO = '0x600bfa9f82c6dc072a841aa372110fe9d3a26ff3';
 const USDC_BASE = '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913';
 const NETWORK = 'eip155:8453';
+const AMOUNT = '10000'; // USD 0.01 in USDC atomic units; nothing larger is ever signed
 const json = async (path, init) => {
   const res = await fetch(BASE + path, init);
   return { res, body: await res.json() };
@@ -30,7 +31,7 @@ const quote = await post();
 if (quote.status !== 402) throw new Error(`expected a 402 quote, got ${quote.status}`);
 const header = quote.headers.get('payment-required');
 const offer = JSON.parse(Buffer.from(header, 'base64').toString('utf8'));
-const accepts = offer.accepts.filter((a) => a.network === NETWORK
+const accepts = offer.accepts.filter((a) => a.network === NETWORK && a.amount === AMOUNT
   && a.payTo.toLowerCase() === PAY_TO && a.asset.toLowerCase() === USDC_BASE);
 if (!accepts.length) throw new Error('offer does not match the published address, refusing to sign');
 console.log('402 quote:', accepts[0].amount, 'atomic USDC (6 decimals) to', accepts[0].payTo, 'on', NETWORK);
